@@ -80,6 +80,14 @@ export const VISA_META: Record<VisaType, { label: string; group: string; color: 
   },
 };
 
+/** The open dataset is community-maintained; flag it when the maintainer has not updated it recently */
+export function visaDataAgeWarning(datasetUpdated: string | null | undefined): string | null {
+  if (!datasetUpdated) return 'The date this visa data was last verified is unknown.';
+  const months = (Date.now() - Date.parse(datasetUpdated)) / (30 * 86400_000);
+  if (months > 6) return `This visa data was last updated by its maintainer about ${Math.round(months)} months ago. Rules may have changed since, so confirm with the official sources before you travel.`;
+  return null;
+}
+
 export const VISA_GROUPS = ['Visa-free', 'Visa on arrival', 'e-Visa', 'Embassy visa', 'Conditional entry'] as const;
 
 /** Share of world destinations reachable without an embassy visa, weighted by ease (0-100) */

@@ -2,7 +2,7 @@ import { ExternalLink, Stamp, CalendarClock, ShieldQuestion } from 'lucide-react
 import { getCountry } from '../lib/countries';
 import { useDataset } from '../hooks/useData';
 import { useStore, store } from '../lib/storage';
-import { decodeRequirement, VISA_META } from '../lib/visa';
+import { decodeRequirement, VISA_META, visaDataAgeWarning } from '../lib/visa';
 import { officialLinks } from '../lib/officialPortals';
 import { CountryPicker } from './CountryPicker';
 import { Loading, Notice, SourceLine } from './ui';
@@ -77,6 +77,7 @@ export function VisaDetail({ passport, dest }: { passport: string; dest: string 
         </div>
       </div>
       <div className="border-t border-line px-5 py-3">
+        {visaDataAgeWarning(visa.data.datasetUpdated) && <Notice tone="warn" className="mb-2">{visaDataAgeWarning(visa.data.datasetUpdated)}</Notice>}
         <SourceLine source="Passport Index dataset (MIT licence)" href="https://github.com/ilyankou/passport-index-dataset" updated={visa.data.fetchedAt} />
         <p className="mt-1 text-xs text-terracotta">Visa rules change frequently. Always confirm with the destination’s official immigration authority before booking.</p>
       </div>

@@ -7,7 +7,7 @@ import { VisaDetail } from '../components/VisaPanel';
 import { useDataset } from '../hooks/useData';
 import { useStore, store } from '../lib/storage';
 import { getCountry } from '../lib/countries';
-import { decodeRequirement, passportAccessScore, VISA_GROUPS, VISA_META, type VisaInfo } from '../lib/visa';
+import { decodeRequirement, passportAccessScore, VISA_GROUPS, VISA_META, visaDataAgeWarning, type VisaInfo } from '../lib/visa';
 import { normalizeName } from '../lib/names';
 import { fmtDate } from '../lib/format';
 
@@ -56,6 +56,7 @@ export default function Visa() {
           <Empty title={`No visa data for ${p?.name ?? passport} passports`} message="The open dataset does not cover this nationality." />
         ) : (
           <>
+            {visaDataAgeWarning(visa.data?.datasetUpdated) && <Notice tone="warn" className="mb-5">{visaDataAgeWarning(visa.data?.datasetUpdated)}</Notice>}
             <div className="mb-6 grid gap-4 lg:grid-cols-[320px_1fr]">
               <div className="card flex items-center gap-4 p-5">
                 <ScoreRing score={score} size={92} stroke={9} />
